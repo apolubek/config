@@ -1,0 +1,12 @@
+# App launch/focus hotkeys (ported from aerospace.toml exec-and-forget bindings).
+# Spaceman handles tiling/workspaces; skhd only opens or focuses apps.
+
+alt - t : open -a /Applications/Ghostty.app
+ctrl + alt - s : open -a /Applications/Slack.app
+alt - f : open -a /System/Library/CoreServices/Finder.app
+alt - b : open -a /Applications/Zen.app
+
+# Focus Ghostty if herdr running, else launch Ghostty with herdr (via zsh so
+# herdr and its panes get the .zshrc PATH: bun, fnm node). Ghostty joins -e args
+# with spaces, so the zsh command must be one word (no inner quotes).
+alt - i : if pgrep -qx herdr; then open -a /Applications/Ghostty.app; else open -na /Applications/Ghostty.app --args -e /bin/zsh -lic /opt/homebrew/bin/herdr; fi
