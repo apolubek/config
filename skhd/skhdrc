@@ -6,6 +6,14 @@ ctrl + alt - s : open -a /Applications/Slack.app
 alt - f : open -a /System/Library/CoreServices/Finder.app
 alt - b : open -a /Applications/Zen.app
 
+# Focus through tiled + floating windows (Spaceman's focus skips floats)
+ctrl + alt - h : ~/.config/spaceman/focus.py left
+ctrl + alt - j : ~/.config/spaceman/focus.py down
+ctrl + alt - k : ~/.config/spaceman/focus.py up
+ctrl + alt - l : ~/.config/spaceman/focus.py right
+ctrl + alt - n : ~/.config/spaceman/focus.py next
+ctrl + alt - p : ~/.config/spaceman/focus.py prev
+
 # Focus Ghostty if herdr running, else launch Ghostty with herdr (via zsh so
 # herdr and its panes get the .zshrc PATH: bun, fnm node). Ghostty joins -e args
 # with spaces, so the zsh command must be one word (no inner quotes).

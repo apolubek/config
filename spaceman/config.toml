@@ -21,6 +21,10 @@ bundle_id = "app.zen-browser.zen"
 action = "route"
 workspace = 3
 
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
 [settings]
 hud_style = "layouts"
 
@@ -39,3 +43,47 @@ monitor = "main"
 [[workspaces]]
 workspace = 9
 monitor = "main"
+
+[shortcuts]
+modifier = "ctrl+alt"
+
+# Aerospace-style bindings. Built-ins stay on ctrl+alt (focus = ctrl+alt+h/j/k/l)
+# so plain Option letters stay free for Polish characters (ł, ą, ę, ...).
+[shortcuts.bindings]
+"alt+1" = "switch 1"
+"alt+2" = "switch 2"
+"alt+3" = "switch 3"
+"alt+4" = "switch 4"
+"alt+5" = "switch 5"
+"alt+6" = "switch 6"
+"alt+7" = "switch 7"
+"alt+8" = "switch 8"
+"alt+9" = "switch 9"
+"alt+0" = "switch 10"
+"alt+shift+1" = "move 1 --follow"
+"alt+shift+2" = "move 2 --follow"
+"alt+shift+3" = "move 3 --follow"
+"alt+shift+4" = "move 4 --follow"
+"alt+shift+5" = "move 5 --follow"
+"alt+shift+6" = "move 6 --follow"
+"alt+shift+7" = "move 7 --follow"
+"alt+shift+8" = "move 8 --follow"
+"alt+shift+9" = "move 9 --follow"
+"alt+shift+0" = "move 10 --follow"
+"ctrl+alt+tab" = "back-and-forth"
+"alt+shift+tab" = "move-workspace next"
+"alt+shift+left" = "move-direction left"
+"alt+shift+down" = "move-direction down"
+"alt+shift+up" = "move-direction up"
+"alt+shift+right" = "move-direction right"
+"ctrl+alt+shift+f" = "fullscreen"
+"ctrl+alt+f" = "float"
+"alt+/" = "layout"
+"alt+shift+-" = "resize shrink"
+"alt+shift+=" = "resize grow"
+# Focus incl. floats lives in skhd -> spaceman/focus.py (ctrl+alt+h/j/k/l, n/p);
+# release the built-in directional focus chords so skhd gets them.
+"ctrl+alt+h" = "none"
+"ctrl+alt+j" = "none"
+"ctrl+alt+k" = "none"
+"ctrl+alt+l" = "none"
