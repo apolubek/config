@@ -182,7 +182,7 @@ end
 local function attach_jest(bufnr)
   wk.add({
     { buffer = bufnr },
-    { "<leader>j",   group = "Jest", },
+    { "<leader>j",   group = "Test", },
     { "<leader>jf",  "<cmd>lua require('neotest').run.run(vim.fn.expand('%'))<CR>",   desc = "run current file" },
     { "<leader>ji",  "<cmd>lua require('neotest').summary.toggle()<CR>",              desc = "toggle info panel" },
     { "<leader>jj",  "<cmd>lua require('neotest').run.run()<CR>",                     desc = "run nearest test" },
