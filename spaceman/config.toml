@@ -79,6 +79,7 @@ modifier = "ctrl+alt"
 "ctrl+alt+shift+f" = "fullscreen"
 "ctrl+alt+f" = "float"
 "alt+/" = "layout"
+"alt+," = "fullscreen"
 "alt+shift+-" = "resize shrink"
 "alt+shift+=" = "resize grow"
 # Focus incl. floats lives in skhd -> spaceman/focus.py (ctrl+alt+h/j/k/l, n/p);
