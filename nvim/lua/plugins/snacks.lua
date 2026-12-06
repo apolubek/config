@@ -56,12 +56,38 @@ return {
                 vim.fn.setreg("+", table.concat(files, "\n"))
                 Snacks.notify.info("Yanked " .. table.concat(files, ", "))
               end,
+              -- Like the built-in `a` (explorer_add), but also opens the new file in the main window
+              explorer_add_open = function(picker)
+                Snacks.input({
+                  prompt = 'Add a new file or directory (directories end with a "/")',
+                }, function(value)
+                  if not value or value:find("^%s*$") then return end
+                  local path = vim.fs.normalize(picker:dir() .. "/" .. value)
+                  local is_file = value:sub(-1) ~= "/"
+                  local dir = is_file and vim.fs.dirname(path) or path
+                  if is_file and vim.uv.fs_stat(path) then
+                    Snacks.notify.warn("File already exists:\n- `" .. path .. "`")
+                    return
+                  end
+                  vim.fn.mkdir(dir, "p")
+                  if is_file then io.open(path, "w"):close() end
+                  local Tree = require("snacks.explorer.tree")
+                  Tree:open(dir)
+                  Tree:refresh(dir)
+                  require("snacks.explorer.actions").update(picker, { target = path })
+                  if is_file then
+                    vim.api.nvim_set_current_win(picker.main)
+                    vim.cmd.edit(vim.fn.fnameescape(path))
+                  end
+                end)
+              end,
             },
             win = {
               list = {
                 keys = {
                   ["<c-]>"] = "explorer_cd",
                   ["Y"] = { "explorer_yank_relative", mode = { "n", "x" } },
+                  ["a"] = "explorer_add_open",
                 }
               }
             }

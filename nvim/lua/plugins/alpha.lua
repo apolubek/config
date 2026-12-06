@@ -195,6 +195,13 @@ return {
 
       alpha.setup(opts)
 
+      -- Let Snacks pickers/explorer open files in the dashboard window. Otherwise alpha
+      -- (buftype=nofile) is skipped and files land in the neominimap split.
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "AlphaReady",
+        callback = function(args) vim.b[args.buf].snacks_main = true end,
+      })
+
       -- ╭──────────────────────────────────────────────────────────╮
       -- │ Hide tabline and statusline on startup screen            │
       -- ╰──────────────────────────────────────────────────────────╯
