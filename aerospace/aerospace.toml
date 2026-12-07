@@ -207,7 +207,7 @@ alt-f = 'exec-and-forget open -a /System/Library/CoreServices/Finder.app'
 # Focus Ghostty if herdr running, else launch Ghostty with herdr (via zsh so
 # herdr and its panes get the .zshrc PATH: bun, fnm node). Ghostty joins -e args
 # with spaces, so the zsh command must be one word (no inner quotes).
-alt-i = '''exec-and-forget /bin/bash -c 'if pgrep -qx herdr; then open -a /Applications/Ghostty.app; else open -na /Applications/Ghostty.app --args -e /bin/zsh -lic /opt/homebrew/bin/herdr; fi' '''
+alt-i = '''exec-and-forget /bin/bash -c 'if pgrep -qx herdr; then open -a /Applications/Ghostty.app; else open -na /Applications/Ghostty.app --args -e /bin/zsh -lic herdr; fi' '''
 alt-b = 'exec-and-forget open -a "/Applications/Zen.app"'
 alt-shift-b = 'exec-and-forget sketchybar --bar hidden=toggle' # show/hide right sidebar (overlays windows)
 alt-q = 'close'

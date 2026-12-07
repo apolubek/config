@@ -17,4 +17,7 @@ ctrl + alt - p : ~/.config/spaceman/focus.py prev
 # Focus Ghostty if herdr running, else launch Ghostty with herdr (via zsh so
 # herdr and its panes get the .zshrc PATH: bun, fnm node). Ghostty joins -e args
 # with spaces, so the zsh command must be one word (no inner quotes).
-alt - i : if pgrep -qx herdr; then open -a /Applications/Ghostty.app; else open -na /Applications/Ghostty.app --args -e /bin/zsh -lic /opt/homebrew/bin/herdr; fi
+alt - i : if pgrep -qx herdr; then open -a /Applications/Ghostty.app; else open -na /Applications/Ghostty.app --args -e /bin/zsh -lic herdr; fi
+
+# Close the focused window without quitting the app (AeroSpace-style alt-q)
+alt - q : osascript -e 'tell application "System Events" to tell (first process whose frontmost is true) to click (first button of front window whose subrole is "AXCloseButton")'
