@@ -13,6 +13,9 @@ focus_pane_down = ""
 focus_pane_up = ""
 focus_pane_right = ""
 
+# prefix+h is free (focus_pane_left unbound above)
+split_horizontal = "prefix+h"
+
 # Navigate mode (prefix+w): j/k move workspace selection, h/l + J/K move panes
 navigate_workspace_down = "j"
 navigate_workspace_up = "k"
