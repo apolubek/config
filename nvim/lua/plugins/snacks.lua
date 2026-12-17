@@ -81,6 +81,11 @@ return {
                   end
                 end)
               end,
+              -- Like the built-in `o` (explorer_open), but selects the item in Finder instead of opening it
+              explorer_reveal_finder = function(picker, item)
+                if not item then return end
+                vim.system({ "open", "-R", Snacks.picker.util.path(item) })
+              end,
             },
             win = {
               list = {
@@ -88,6 +93,7 @@ return {
                   ["<c-]>"] = "explorer_cd",
                   ["Y"] = { "explorer_yank_relative", mode = { "n", "x" } },
                   ["a"] = "explorer_add_open",
+                  ["O"] = "explorer_reveal_finder",
                 }
               }
             }
